@@ -1,13 +1,241 @@
-/* Reset global e fundo preto */
-* {
+/* Tokens de design: tema escuro (padrão) e claro */
+:root,
+[data-theme='dark'] {
+  --bg: #0b0f17;
+  --bg-subtle: #0e131d;
+  --surface: #121826;
+  --surface-2: #1a2232;
+  --border: #1c2433;
+  --border-strong: #2a3446;
+
+  --text: #e6eaf2;
+  --text-muted: #a9b4c7;
+  --text-subtle: #8a97ad;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-text: #93c5fd;
+  --on-accent: #ffffff;
+  --success: #34d399;
+
+  --header-bg: rgba(11, 15, 23, 0.85);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --overlay: rgba(5, 8, 13, 0.85);
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f7f8fb;
+  --bg-subtle: #eef1f6;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --border: #e2e7ef;
+  --border-strong: #cbd3e0;
+
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-text: #1d4ed8;
+  --on-accent: #ffffff;
+  --success: #059669;
+
+  --header-bg: rgba(247, 248, 251, 0.85);
+  --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --overlay: rgba(15, 23, 42, 0.8);
+
+  color-scheme: light;
+}
+
+:root {
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --container: 1160px;
+  --header-h: 72px;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html, body {
-  height: 100%;
-  background-color: #121212;
-  color: white;
-  font-family: Arial, sans-serif;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Utilitários compartilhados */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  color: var(--accent-text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-subtle);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.link-arrow:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.page-header {
+  padding: 88px 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-header h1 {
+  font-size: clamp(36px, 6vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.page-header p {
+  max-width: 620px;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .page-header {
+    padding: 48px 0 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

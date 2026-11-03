@@ -1,71 +1,90 @@
-'use client';
-
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, GraduationCap, Target, Wrench } from 'lucide-react';
+import Seo from '../components/Seo';
+import Timeline from '../components/Timeline';
+import { formacao, habilidades, perfil } from '../data/perfil';
 import styles from '../Styles/sobre-mim.module.css';
-import VoltarButton from '../components/button_return.js';
 
 export default function SobreMim() {
   return (
-    <div className={styles.container}>
-      {/* Componente Botão Voltar */}
-      <VoltarButton />
+    <>
+      <Seo title="Sobre mim" />
 
-      <header className={styles.header}>
-        <h1>Sobre Mim</h1>
-      </header>
-
-      <main className={styles.main}>
-        <section className={styles.section}>
-          <h2>👋 Olá!</h2>
+      <div className="container">
+        <header className={`page-header ${styles.header}`}>
+          <div className={styles.photo}>
+            <Image src="/profile.jpg" alt={`Foto de ${perfil.nome}`} fill sizes="120px" style={{ objectFit: 'cover' }} />
+          </div>
+          <span className="eyebrow">Sobre mim</span>
+          <h1>{perfil.nome}</h1>
           <p>
-            Sou um profissional apaixonado por tecnologia, inovação e programação, com foco na criação de soluções eficientes e acessíveis. Sou formado em Análise e Desenvolvimento de Sistemas pelo CEUB (2023) e atualmente curso pós-graduação em Engenharia de Software.
-
-Minha formação acadêmica consolidou conhecimentos sólidos em lógica de programação, estrutura de dados e metodologias ágeis. Além disso, desenvolvi habilidades práticas em linguagens como Python, Java e JavaScript, aplicando esses conhecimentos em projetos que unem eficiência, escalabilidade e boas práticas de desenvolvimento.
+            Sou apaixonado por tecnologia, inovação e programação, com foco na criação de soluções eficientes e
+            acessíveis. Sou formado em Análise e Desenvolvimento de Sistemas pelo CEUB (2023) e atualmente curso
+            pós-graduação em Engenharia de Software.
           </p>
-         </section>
+        </header>
 
-         <section className={styles.section}>
-          <h2>🎯 Objetivo</h2>
-          <p>
-            Desenvolver uma carreira sólida na área de tecnologia e aperfeiçoar minhas habilidades em tecnologia da informação para contribuir com soluções inovadoras e eficientes.
-          </p>
-         </section>
-
-         <section className={styles.section}>
-          <h2>🎓 Formação Acadêmica</h2>
-            <p className={styles.highlight}>Análise e Desenvolvimento de Sistemas – CEUB, 2019 - 2023</p>
+        <div className={styles.grid}>
+          <section className={styles.card} aria-labelledby="perfil">
+            <h2 id="perfil" className={styles.cardTitle}>
+              <Target size={20} aria-hidden="true" /> Perfil e objetivo
+            </h2>
             <p>
-              Durante a graduação, desenvolvi uma base sólida em lógica de programação, estrutura de dados, metodologias ágeis e desenvolvimento de software, aplicando esses conhecimentos em projetos práticos e trabalhos colaborativos.
+              Minha formação consolidou conhecimentos em lógica de programação, estrutura de dados e metodologias ágeis.
+              Desenvolvi habilidades práticas em Python, Java e JavaScript, aplicando-as em projetos que unem
+              eficiência, escalabilidade e boas práticas de desenvolvimento.
             </p>
-
-            <p className={styles.highlight}>Pós-graduação em Engenharia de Software – FOCUS, 2024 - Em andamento</p>
             <p>
-              Atualmente, aprofundo meus conhecimentos em arquitetura de sistemas, engenharia de requisitos, testes, integração contínua e boas práticas de desenvolvimento, com foco em soluções escaláveis e de alta qualidade.
+              Meu objetivo é construir uma carreira sólida em tecnologia, em constante aprendizado, contribuindo com
+              soluções modernas e escaláveis que tenham impacto positivo nos negócios e na sociedade.
             </p>
-        </section>
-        
-        
+          </section>
 
-        <section className={styles.section}>
-          <h2>🛠️ Habilidades Técnicas</h2>
-          <ul>
-            <li>linguagens: JavaScript, Java, Python</li>
-            <li>Banco de Dados: MySQL, MongoDB</li>
-            <li>Idiomas: Inglês</li>
-            <li>Frameworks: Next, Flutter, React, Angular</li>
-            <li>Aplicações de Escritório: Microsoft Word, Microsoft Outlook, Microsoft Excel, Power Platform, SAP, VBA</li>
-            <li>Software: Excel(Avançado), Git(Versionamento), Visual Studio Code</li>
-          </ul>
-        </section>
-        
-        <section className={styles.section}>
-          <h2>🚀 Busco Aprendizado Contínuo</h2>
-          <p>
-            Estou em constante evolução para contribuir com soluções modernas e escaláveis, impactando positivamente os negócios e a sociedade.
-          </p>
+          <section className={styles.card} aria-labelledby="habilidades">
+            <h2 id="habilidades" className={styles.cardTitle}>
+              <Wrench size={20} aria-hidden="true" /> Habilidades
+            </h2>
+            <dl className={styles.skills}>
+              {habilidades.map(({ grupo, itens }) => (
+                <div key={grupo} className={styles.skillRow}>
+                  <dt>{grupo}</dt>
+                  <dd>
+                    {itens.map((item) => (
+                      <span key={item} className="chip">{item}</span>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
+
+        <section className={styles.education} aria-labelledby="formacao">
+          <h2 id="formacao" className={styles.sectionTitle}>
+            <GraduationCap size={24} aria-hidden="true" /> Formação acadêmica
+          </h2>
+          <Timeline
+            items={formacao.map((f, index) => ({
+              key: f.curso,
+              periodo: f.periodo,
+              titulo: f.curso,
+              subtitulo: f.instituicao,
+              texto: f.descricao,
+              atual: index === 0,
+            }))}
+          />
         </section>
 
-      </main>
-    </div>
+        <div className={styles.cta}>
+          <Link href="/projetos" className="btn btn-primary">
+            Ver meus projetos <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+          <Link href="/contatos" className="btn btn-secondary">
+            Entrar em contato
+          </Link>
+        </div>
+      </div>
+    </>
   );
 }

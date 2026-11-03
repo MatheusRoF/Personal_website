@@ -1,72 +1,123 @@
-/* Styles/sobre.module.css */
-
-.container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
-  color: #333;
-}
-
 .header {
-  margin-bottom: 3rem;
-  text-align: center;
-  padding-top: 4rem; /* Espaço para o botão fixo */
+  align-items: flex-start;
 }
 
-.profileImage {
-  border-radius: 50%;
-  margin: 0 auto 1.5rem;
-  border: 4px solid #2563eb;
+.photo {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  margin-bottom: 8px;
 }
 
-.header h1 {
-  font-size: 2.5rem;
-  color: #2d3748;
-  margin-bottom: 1rem;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
 }
 
-.main {
-  margin-top: 2rem;
+.card {
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.section {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  padding: 2rem;
-  margin-bottom: 0.5rem;
+.card p {
+  color: var(--text-muted);
+  line-height: 1.7;
 }
 
-.section:hover {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.section h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  color: #333;
+.cardTitle {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
 }
 
-.section p {
-  color: #444;
-  line-height: 1.6;
-  margin-bottom: 1rem;
-  text-align: justify;
+.cardTitle svg {
+  color: var(--accent-text);
 }
 
-.section ul {
-  padding-left: 1.5rem;
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.section li {
-  margin-bottom: 0.5rem;
-  color: #555;
+.skillRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
 }
 
-.highlight {
-  font-weight: 600;
-  color: #111;
+.skillRow dt {
+  flex: 0 0 120px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: var(--text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.skillRow dd {
+  flex: 1 1 200px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.education {
+  max-width: 760px;
+  padding-top: 88px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  font-size: clamp(26px, 4vw, 32px);
+  font-weight: 800;
+}
+
+.sectionTitle svg {
+  color: var(--accent-text);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 72px 0 96px;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .skillRow dt {
+    flex-basis: 100%;
+  }
+
+  .education {
+    padding-top: 56px;
+  }
+
+  .cta {
+    flex-direction: column;
+    padding: 48px 0 56px;
+  }
 }
