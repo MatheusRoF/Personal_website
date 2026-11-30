@@ -10,7 +10,7 @@ export const experiencias = [
     descricao: [
       'Sistemas internos de um órgão federal, do levantamento de requisitos à entrega: automação de rotinas, integração entre sistemas e aplicações de IA local.',
       'IA local e busca semântica: assistente interno para consulta a documentos com RAG (Ollama, ChromaDB, Sentence Transformers) integrado a Laravel, rodando 100% em infraestrutura própria, sem envio de dados a APIs externas.',
-      'Chatbot WhatsApp: atendimento automatizado em Node.js para consulta de processos CEBAS por CNPJ, com histórico em MySQL. Atuação em confiabilidade: persistência de sessão, limites de frequência, opt-out e logs de diagnóstico para reduzir indisponibilidade.',
+      'Chatbot WhatsApp: atendimento automatizado em Node.js para consulta de processos CEBAS por CNPJ, com histórico em MySQL, cerca de 3 mil consultas por mês. Atuação em confiabilidade: persistência de sessão, limites de frequência, opt-out e logs de diagnóstico para reduzir indisponibilidade.',
       'Automação de rotinas: scripts PHP e Python para tratamento de planilhas Excel/CSV e execução agendada; notificações por e-mail com templates, regras de envio e idempotência.',
       'Aplicações e dashboards: sistemas Laravel em arquitetura MVC (controllers, services, repositories) e evolução de legado em PHP. Dashboards com filtros, indicadores e exportação, usados na tomada de decisão.',
       'APIs e dados: APIs REST com autenticação por token e health checks; modelagem MySQL/SQLite em SQL.',
