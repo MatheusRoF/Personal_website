@@ -101,7 +101,7 @@ export default function Experiencias({ titulos }) {
         <header className="page-header">
           <span className="eyebrow">Experiência</span>
           <h1>Trajetória profissional</h1>
-          <p>Desenvolvimento de sistemas no setor público, projetos freelancer, logística orientada a dados, suporte técnico e ensino.</p>
+          <p>Desenvolvimento de sistemas internos, projetos freelancer, logística orientada a dados, suporte técnico e ensino.</p>
         </header>
 
         <div className={styles.timelineWrap}>

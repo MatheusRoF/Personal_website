@@ -7,6 +7,7 @@ import {
   Mail,
   MessageSquare,
   Monitor,
+  Server,
   Smartphone,
   Sparkles,
   Tv,
@@ -22,6 +23,7 @@ const iconByType = {
   email: Mail,
   ia: Sparkles,
   automacao: FileSpreadsheet,
+  api: Server,
   certificado: Award,
 };
 

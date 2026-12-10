@@ -4,7 +4,7 @@ export const perfil = {
   titulo: 'Desenvolvedor Full Stack',
   local: 'Brasília, DF',
   resumo:
-    'Desenvolvo sistemas web com Laravel e Next.js, automações em Python e aplicações de IA local. Hoje construo sistemas internos para um órgão federal. Formado em ADS pelo CEUB e pós-graduando em Engenharia de Software.',
+    'Desenvolvo sistemas web com Laravel e Next.js, automações em Python e aplicações de IA local. Hoje construo sistemas internos de gestão de processos. Formado em ADS pelo CEUB e pós-graduando em Engenharia de Software.',
   email: 'mmatheus99@hotmail.com',
   telefone: '+55 61 9 8212-9045',
 };

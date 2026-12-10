@@ -2,27 +2,27 @@ export const experiencias = [
   {
     id: 5,
     titulo: 'Desenvolvedor Full Stack',
-    resumo: 'Sistemas internos de um órgão federal, do levantamento de requisitos à entrega: automação de rotinas, integração entre sistemas e aplicações de IA local.',
-    empresa: 'Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome',
+    resumo: 'Sistemas internos de gestão de processos, do levantamento de requisitos à entrega: automação de rotinas, integração entre sistemas e aplicações de IA local.',
+    empresa: 'Desenvolvimento de sistemas internos',
     cargo: 'Desenvolvedor Full Stack | PHP/Laravel · Node.js · MySQL | RAG e IA local | APIs REST e Automação',
     periodo: 'Março 2026 - Presente',
     local: 'Brasília, DF · Presencial',
     descricao: [
-      'Sistemas internos de um órgão federal, do levantamento de requisitos à entrega: automação de rotinas, integração entre sistemas e aplicações de IA local.',
+      'Sistemas internos de gestão de processos, do levantamento de requisitos à entrega: automação de rotinas, integração entre sistemas e aplicações de IA local.',
       'IA local e busca semântica: assistente interno para consulta a documentos com RAG (Ollama, ChromaDB, Sentence Transformers) integrado a Laravel, rodando 100% em infraestrutura própria, sem envio de dados a APIs externas.',
-      'Chatbot WhatsApp: atendimento automatizado em Node.js para consulta de processos CEBAS por CNPJ, com histórico em MySQL, cerca de 3 mil consultas por mês. Atuação em confiabilidade: persistência de sessão, limites de frequência, opt-out e logs de diagnóstico para reduzir indisponibilidade.',
+      'Chatbot WhatsApp: atendimento automatizado em Node.js para consulta de processos por CNPJ, com histórico em MySQL, cerca de 3 mil consultas por mês. Atuação em confiabilidade: persistência de sessão, limites de frequência, opt-out e logs de diagnóstico para reduzir indisponibilidade.',
       'Automação de rotinas: scripts PHP e Python para tratamento de planilhas Excel/CSV e execução agendada; notificações por e-mail com templates, regras de envio e idempotência.',
       'Aplicações e dashboards: sistemas Laravel em arquitetura MVC (controllers, services, repositories) e evolução de legado em PHP. Dashboards com filtros, indicadores e exportação, usados na tomada de decisão.',
       'APIs e dados: APIs REST com autenticação por token e health checks; modelagem MySQL/SQLite em SQL.',
       'Front-end: Blade, JavaScript, TailwindCSS, Vite, AJAX/Axios.'
     ],
     conquistas: [
-      'Substituição do banco Microsoft Access por um sistema web em Laravel para a gestão de cerca de 23 mil processos de certificação CEBAS, em produção desde junho de 2026.',
+      'Substituição do banco Microsoft Access por um sistema web em Laravel para a gestão de cerca de 23 mil processos administrativos, em produção desde junho de 2026.',
       'Chatbot de WhatsApp atendendo cerca de 3 mil consultas por mês.',
       'Assistente de IA com busca semântica rodando 100% em infraestrutura própria, sem envio de dados a APIs externas.',
       'Absorção de sistemas que rodavam soltos no servidor (bot, avisos por e-mail e automações) pelo painel, com tela de operação e monitoramento.'
     ],
-    projetos: ['painel-drsp', 'chat-drsp', 'bot-oscas', 'avisala', 'acesso-por-ia', 'automacoes-cebas'],
+    projetos: ['painel-processos', 'chat-ia-interno', 'bot-whatsapp', 'avisala', 'acesso-por-ia', 'automacoes-planilhas', 'portal-consulta', 'api-consulta'],
     habilidades: {
       tecnologias: ['PHP', 'Laravel', 'Node.js', 'Python', 'MySQL', 'SQLite', 'JavaScript', 'TailwindCSS', 'Ollama', 'ChromaDB'],
       ferramentas: ['Git & GitHub', 'GitHub Actions', 'Vite', 'Microsoft Graph', 'Agendador do Windows'],

@@ -13,7 +13,7 @@ import { withExistingImages } from '../utils/publicAssets';
 import { generatePdf } from '../utils/generatePdf';
 import styles from '../Styles/index.module.css';
 
-const DESTAQUES = ['morar-em-jampa', 'painel-drsp', 'woofy'];
+const DESTAQUES = ['morar-em-jampa', 'painel-processos', 'woofy'];
 
 export async function getStaticProps() {
   return {
@@ -139,7 +139,7 @@ export default function Home({ destaques }) {
           <span className="eyebrow">02 — Experiência</span>
           <h2 id="exp-titulo" className={styles.sectionTitle}>Onde já trabalhei</h2>
           <p className={styles.sectionText}>
-            Do setor público à logística em uma das maiores cimenteiras do país: experiência resolvendo problemas reais
+            Dos sistemas internos à logística em uma das maiores cimenteiras do país: experiência resolvendo problemas reais
             com software, dados e automação.
           </p>
           <Link href="/experiencias" className="link-arrow">

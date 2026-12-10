@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, ExternalLink, Layers, Lock, X } from 'lucide-react';
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, ExternalLink, Layers, Lock, ShieldCheck, X } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import Seo from '../../components/Seo';
 import Cover from '../../components/Cover';
@@ -135,6 +135,21 @@ export default function Projeto({ projeto, relacionados, parteDe, icons }) {
               priority
             />
           </div>
+        )}
+
+        {projeto.dadosAnonimizados && (
+          <aside className={styles.dataNotice} aria-labelledby="aviso-dados">
+            <ShieldCheck size={22} aria-hidden="true" className={styles.dataNoticeIcon} />
+            <div>
+              <h2 id="aviso-dados" className={styles.dataNoticeTitle}>Dados anonimizados</h2>
+              <p>
+                As telas foram capturadas de uma cópia do sistema com uma base de dados fictícia: nomes,
+                CNPJs, usuários e números de contato são inventados, e logotipos e nomes institucionais foram borrados.
+                Nenhum dado pessoal real é exibido, em conformidade com a Lei Geral de Proteção de Dados
+                (LGPD, Lei nº 13.709/2018).
+              </p>
+            </div>
+          </aside>
         )}
 
         <div className={styles.detailBody}>
