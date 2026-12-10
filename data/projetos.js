@@ -40,7 +40,15 @@ export const projetos = [
       "Controle de acesso por perfil (admin, coordenação e analista)",
       "Integração contínua com testes automatizados e verificação de formatação"
     ],
-    relacionados: ["bot-oscas", "avisala", "acesso-por-ia", "automacoes-cebas"]
+    relacionados: ["bot-oscas", "avisala", "acesso-por-ia", "automacoes-cebas"],
+    // Telas capturadas de uma cópia com base fictícia; logotipos e nomes de órgãos borrados
+    screenshots: [
+      "/projetos/painel-drsp-1.png",
+      "/projetos/painel-drsp-2.png",
+      "/projetos/painel-drsp-3.png",
+      "/projetos/painel-drsp-4.png"
+    ],
+    imageSrc: "/projetos/painel-drsp-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
   },
   {
@@ -59,7 +67,9 @@ export const projetos = [
       "QR de pareamento exibido no navegador quando a sessão cai",
       "Trava contra duas instâncias com a mesma sessão",
       "Defesas contra bloqueio: atraso aleatório, limite de mensagens por contato e opt-out"
-    ]
+    ],
+    screenshots: ["/projetos/bot-oscas-1.png", "/projetos/bot-oscas-2.png"],
+    imageSrc: "/projetos/bot-oscas-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
   },
   {
@@ -78,7 +88,9 @@ export const projetos = [
       "Histórico de envios e edição dos textos dos e-mails",
       "Bloqueio automático quando a base de processos está desatualizada",
       "Proteção contra envio duplicado e modo de simulação (dry run)"
-    ]
+    ],
+    screenshots: ["/projetos/avisala-1.png", "/projetos/avisala-2.png"],
+    imageSrc: "/projetos/avisala-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
   },
   {
@@ -97,7 +109,9 @@ export const projetos = [
       "Tokens armazenados só como hash, com restrição opcional por IP",
       "Gestão de tokens por tela no painel ou por comando Artisan",
       "Pensado para agente local, sem dados saindo da rede interna"
-    ]
+    ],
+    screenshots: ["/projetos/acesso-por-ia-1.png"],
+    imageSrc: "/projetos/acesso-por-ia-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
   },
   {
@@ -116,7 +130,9 @@ export const projetos = [
       "Execução isolada por processo, com pasta temporária e limite de tempo",
       "Relatórios gerados guardados para download",
       "Comandos de conferência e exportação da base Lecom"
-    ]
+    ],
+    screenshots: ["/projetos/automacoes-cebas-1.png", "/projetos/automacoes-cebas-2.png"],
+    imageSrc: "/projetos/automacoes-cebas-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
   },
   {
