@@ -143,8 +143,8 @@ export default function Projeto({ projeto, relacionados, parteDe, icons }) {
             <div>
               <h2 id="aviso-dados" className={styles.dataNoticeTitle}>Dados anonimizados</h2>
               <p>
-                As telas foram capturadas de uma cópia do sistema com uma base de dados fictícia: entidades,
-                CNPJs, usuários e números de contato são inventados, e logotipos e nomes de órgãos foram borrados.
+                As telas foram capturadas de uma cópia do sistema com uma base de dados fictícia: nomes,
+                CNPJs, usuários e números de contato são inventados, e logotipos e nomes institucionais foram borrados.
                 Nenhum dado pessoal real é exibido, em conformidade com a Lei Geral de Proteção de Dados
                 (LGPD, Lei nº 13.709/2018).
               </p>

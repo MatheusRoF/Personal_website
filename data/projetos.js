@@ -26,43 +26,43 @@ export const projetos = [
   },
   {
     id: 7,
-    title: "Painel DRSP/CGCEB",
-    slug: "painel-drsp",
+    title: "Painel de Gestão de Processos",
+    slug: "painel-processos",
     tipo: "web",
-    description: "Sistema interno em Laravel que substituiu um banco Access na gestão de cerca de 23 mil processos de certificação CEBAS, com bots e automações integrados.",
-    longDescription: "Sistema web em produção desde junho de 2026 que substitui gradualmente o banco Microsoft Access usado pelo departamento no acompanhamento dos processos de certificação CEBAS (Certificação de Entidades Beneficentes de Assistência Social). O Access, com cerca de 23 mil processos e 173 campos na tabela principal, não suportava uso simultâneo, rastreabilidade nem relatórios. O painel reúne consulta da base com mapa e totais por estado, o fluxo completo de análise dos processos (com geração de parecer técnico, nota técnica, manifestação e requisitos legais em PDF), áreas de analista e de coordenação, indicadores, importação de planilhas e histórico de alterações. Ao longo do tempo, sistemas que rodavam soltos no servidor foram absorvidos pelo painel e passaram a ser monitorados e operados por uma tela própria, com indicador de situação de cada um. O código roda sobre três bancos diferentes (MySQL em produção, MariaDB em desenvolvimento e SQLite nos testes), tem versionamento semântico com changelog e integração contínua com testes e verificação de formatação.",
+    description: "Sistema interno em Laravel que substituiu um banco Access na gestão de cerca de 23 mil processos administrativos, com bots e automações integrados.",
+    longDescription: "Sistema web em produção desde junho de 2026 que substitui gradualmente o banco Microsoft Access usado pela equipe no acompanhamento de processos administrativos. O Access, com cerca de 23 mil processos e 173 campos na tabela principal, não suportava uso simultâneo, rastreabilidade nem relatórios. O painel reúne consulta da base com mapa e totais por estado, o fluxo completo de análise dos processos (com geração de parecer técnico, nota técnica, manifestação e requisitos legais em PDF), áreas de analista e de coordenação, indicadores, importação de planilhas e histórico de alterações. Ao longo do tempo, sistemas que rodavam soltos no servidor foram absorvidos pelo painel e passaram a ser monitorados e operados por uma tela própria, com indicador de situação de cada um. O código roda sobre três bancos diferentes (MySQL em produção, MariaDB em desenvolvimento e SQLite nos testes), tem versionamento semântico com changelog e integração contínua com testes e verificação de formatação.",
     technologies: ["Laravel", "PHP", "MySQL", "Python", "Node.js", "Tailwind CSS", "GitHub Actions"],
     features: [
-      "Consulta da base CEBAS por entidade, CNPJ ou município, com mapa e exportação em XLSX",
+      "Consulta da base por nome, CNPJ ou município, com mapa e exportação em XLSX",
       "Fluxo de análise de processos com documentos gerados em PDF e histórico de alterações",
       "Distribuição e acompanhamento do trabalho dos analistas pela coordenação",
       "Levantamentos e indicadores por período, com exportação",
       "Controle de acesso por perfil (admin, coordenação e analista)",
       "Integração contínua com testes automatizados e verificação de formatação"
     ],
-    relacionados: ["bot-oscas", "avisala", "acesso-por-ia", "automacoes-cebas"],
-    // Telas capturadas de uma cópia com base fictícia; logotipos e nomes de órgãos borrados
+    relacionados: ["bot-whatsapp", "avisala", "acesso-por-ia", "automacoes-planilhas"],
+    // Telas capturadas de uma cópia com base fictícia; logotipos e nomes institucionais borrados
     dadosAnonimizados: true,
     screenshots: [
-      "/projetos/painel-drsp-1.png",
-      "/projetos/painel-drsp-2.png",
-      "/projetos/painel-drsp-3.png",
-      "/projetos/painel-drsp-4.png"
+      "/projetos/painel-processos-1.png",
+      "/projetos/painel-processos-2.png",
+      "/projetos/painel-processos-3.png",
+      "/projetos/painel-processos-4.png"
     ],
-    imageSrc: "/projetos/painel-drsp-1.png"
+    imageSrc: "/projetos/painel-processos-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
   },
   {
     id: 9,
-    title: "Bot OSCas",
-    slug: "bot-oscas",
+    title: "Bot de atendimento no WhatsApp",
+    slug: "bot-whatsapp",
     tipo: "chatbot",
-    parteDe: "painel-drsp",
-    description: "Robô de WhatsApp que informa às organizações da sociedade civil, pelo CNPJ, o andamento dos seus requerimentos de certificação. Cerca de 3 mil consultas por mês.",
-    longDescription: "Robô de WhatsApp que atende as Organizações da Sociedade Civil (OSCs): a entidade envia o CNPJ e recebe o andamento dos seus requerimentos do CEBAS, consultado direto na base do painel. São cerca de 3 mil consultas por mês, e cada interação fica registrada em MySQL e pode ser acompanhada pela coordenação. O bot é um processo de longa duração que mantém uma sessão do WhatsApp aberta por meio de um navegador controlado pelo Puppeteer. Antes ele rodava solto no servidor e, quando a sessão caía fora do expediente, o QR de pareamento só aparecia no terminal, deixando as entidades sem resposta até alguém abrir o console. Integrado ao painel, ganhou uma tela para iniciar, encerrar, acompanhar o log e parear de novo pelo navegador, com trava contra duas instâncias simultâneas. Como clientes não oficiais do WhatsApp correm risco de bloqueio, o bot tem várias defesas: ignora grupos, listas e mensagens que não sejam texto, espera um intervalo aleatório antes de responder, limita as interações por contato e respeita pedidos de opt-out.",
+    parteDe: "painel-processos",
+    description: "Robô de WhatsApp que informa, pelo CNPJ, o andamento dos processos cadastrados no painel. Cerca de 3 mil consultas por mês.",
+    longDescription: "Robô de atendimento no WhatsApp: quem envia um CNPJ recebe o andamento dos processos vinculados a ele, consultado direto na base do painel. São cerca de 3 mil consultas por mês, e cada interação fica registrada em MySQL e pode ser acompanhada pela coordenação. O bot é um processo de longa duração que mantém uma sessão do WhatsApp aberta por meio de um navegador controlado pelo Puppeteer. Antes ele rodava solto no servidor e, quando a sessão caía fora do expediente, o QR de pareamento só aparecia no terminal, deixando quem escrevia sem resposta até alguém abrir o console. Integrado ao painel, ganhou uma tela para iniciar, encerrar, acompanhar o log e parear de novo pelo navegador, com trava contra duas instâncias simultâneas. Como clientes não oficiais do WhatsApp correm risco de bloqueio, o bot tem várias defesas: ignora grupos, listas e mensagens que não sejam texto, espera um intervalo aleatório antes de responder, limita as interações por contato e respeita pedidos de opt-out.",
     technologies: ["Node.js", "whatsapp-web.js", "Puppeteer", "MySQL", "Laravel"],
     features: [
-      "Consulta do andamento dos requerimentos pelo CNPJ, direto na base do painel",
+      "Consulta do andamento dos processos pelo CNPJ, direto na base do painel",
       "Registro de todas as interações, consultáveis pela coordenação",
       "Tela no painel para iniciar, encerrar e acompanhar o log do bot",
       "QR de pareamento exibido no navegador quando a sessão cai",
@@ -70,8 +70,8 @@ export const projetos = [
       "Defesas contra bloqueio: atraso aleatório, limite de mensagens por contato e opt-out"
     ],
     dadosAnonimizados: true,
-    screenshots: ["/projetos/bot-oscas-1.png", "/projetos/bot-oscas-2.png"],
-    imageSrc: "/projetos/bot-oscas-1.png"
+    screenshots: ["/projetos/bot-whatsapp-1.png", "/projetos/bot-whatsapp-2.png"],
+    imageSrc: "/projetos/bot-whatsapp-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
   },
   {
@@ -79,14 +79,14 @@ export const projetos = [
     title: "AvisaLá",
     slug: "avisala",
     tipo: "email",
-    parteDe: "painel-drsp",
-    description: "Avisos automáticos por e-mail para entidades cuja certificação CEBAS está perto de vencer, em quatro janelas de antecedência.",
-    longDescription: "Serviço que avisa por e-mail as entidades cuja certificação CEBAS está perto de vencer, em quatro janelas: 1, 30, 150 e 360 dias antes do vencimento. É um job executado pelo Agendador de Tarefas do Windows, com envio pelo Microsoft Graph. Veio de um projeto antigo que tinha um painel web sem autenticação capaz de disparar os envios; ao ser absorvido pelo Painel DRSP, o disparo passou a ficar atrás de login e permissão. A tela nova mostra a situação da base, a validade da credencial do Microsoft Graph, quantas entidades cada janela alcançaria hoje, o histórico de envios e permite editar os textos dos e-mails. O sistema também ganhou proteções que faltavam: os envios são bloqueados quando a base de processos fica sem atualização por muito tempo (antes, uma base congelada fazia entidades já renovadas receberem cobrança sem que ninguém percebesse), há proteção contra envio duplicado e a recuperação de dias perdidos respeita um limite por janela, para não mandar \"falta 1 dia\" a quem já venceu.",
+    parteDe: "painel-processos",
+    description: "Avisos automáticos por e-mail para cadastros com prazo de validade perto de vencer, em quatro janelas de antecedência.",
+    longDescription: "Serviço que avisa por e-mail os responsáveis por cadastros com prazo de validade perto de vencer, em quatro janelas: 1, 30, 150 e 360 dias antes do vencimento. É um job executado pelo Agendador de Tarefas do Windows, com envio pelo Microsoft Graph. Veio de um projeto antigo que tinha um painel web sem autenticação capaz de disparar os envios; ao ser absorvido pelo painel, o disparo passou a ficar atrás de login e permissão. A tela nova mostra a situação da base, a validade da credencial do Microsoft Graph, quantos destinatários cada janela alcançaria hoje, o histórico de envios e permite editar os textos dos e-mails. O sistema também ganhou proteções que faltavam: os envios são bloqueados quando a base de processos fica sem atualização por muito tempo (antes, uma base congelada fazia quem já tinha renovado receber cobrança sem que ninguém percebesse), há proteção contra envio duplicado e a recuperação de dias perdidos respeita um limite por janela, para não mandar \"falta 1 dia\" a quem já venceu.",
     technologies: ["PHP", "Laravel", "Microsoft Graph", "MySQL", "Agendador do Windows"],
     features: [
       "Avisos de vencimento em quatro janelas: 1, 30, 150 e 360 dias",
       "Envio pelo Microsoft Graph, com validade da credencial visível na tela",
-      "Prévia de quantas entidades cada janela alcança hoje",
+      "Prévia de quantos destinatários cada janela alcança hoje",
       "Histórico de envios e edição dos textos dos e-mails",
       "Bloqueio automático quando a base de processos está desatualizada",
       "Proteção contra envio duplicado e modo de simulação (dry run)"
@@ -101,9 +101,9 @@ export const projetos = [
     title: "Acesso por IA (MCP)",
     slug: "acesso-por-ia",
     tipo: "ia",
-    parteDe: "painel-drsp",
-    description: "Servidor MCP somente leitura que permite a um agente de IA consultar o Painel DRSP, com acesso controlado por token e permissão do usuário.",
-    longDescription: "Servidor MCP (Model Context Protocol) integrado ao Painel DRSP que permite a um agente de IA consultar os dados do painel em linguagem natural. É estritamente somente leitura: nenhuma ferramenta altera processo, documento ou cadastro. São 9 ferramentas, divididas entre consultas públicas (busca na base CEBAS, mapa, totais e registros por estado, data de atualização) e consultas internas da coordenação (fila de processos, levantamentos, registros do bot e de indicadores). O acesso é a interseção entre o escopo do token e a permissão do usuário a que ele está vinculado, então marcar uma ferramenta interna para o token de um analista não concede nada, e ferramentas fora do alcance nem aparecem para o agente. Os tokens são guardados apenas como hash, podem ser restritos por IP de origem e são gerenciados por uma tela própria ou por comando. O consumidor previsto é um agente local na rede interna, de modo que os dados não saem do órgão.",
+    parteDe: "painel-processos",
+    description: "Servidor MCP somente leitura que permite a um agente de IA consultar o painel de gestão de processos, com acesso controlado por token e permissão do usuário.",
+    longDescription: "Servidor MCP (Model Context Protocol) integrado ao painel de gestão de processos que permite a um agente de IA consultar os dados do painel em linguagem natural. É estritamente somente leitura: nenhuma ferramenta altera processo, documento ou cadastro. São 9 ferramentas, divididas entre consultas públicas (busca na base, mapa, totais e registros por estado, data de atualização) e consultas internas da coordenação (fila de processos, levantamentos, registros do bot e de indicadores). O acesso é a interseção entre o escopo do token e a permissão do usuário a que ele está vinculado, então marcar uma ferramenta interna para o token de um analista não concede nada, e ferramentas fora do alcance nem aparecem para o agente. Os tokens são guardados apenas como hash, podem ser restritos por IP de origem e são gerenciados por uma tela própria ou por comando. O consumidor previsto é um agente local na rede interna, de modo que os dados não saem da rede interna.",
     technologies: ["Laravel", "PHP", "MCP", "MySQL"],
     features: [
       "9 ferramentas de consulta, todas somente leitura",
@@ -120,15 +120,15 @@ export const projetos = [
   },
   {
     id: 12,
-    title: "Automações CNEAS e Planilhão",
-    slug: "automacoes-cebas",
+    title: "Automações de planilhas",
+    slug: "automacoes-planilhas",
     tipo: "automacao",
-    parteDe: "painel-drsp",
-    description: "Scripts Python disparados pelo painel que geram as planilhas de relatório do departamento a partir de várias bases do órgão.",
-    longDescription: "Automações em Python que geram as planilhas de trabalho do departamento e que a coordenação dispara pela interface do Painel DRSP, sem precisar abrir terminal. O Relatório CNEAS é montado a partir das extrações do Cadastro Nacional de Entidades de Assistência Social, cruzadas com mapas de referência de códigos IBGE por município e nomes padronizados das ofertas. O Planilhão (Processo CEBAS) consolida as planilhas do sistema Lecom, da base Access e das fases da plataforma numa única visão dos processos. O Laravel executa cada automação como um processo isolado, com pasta temporária própria, codificação UTF-8 garantida e limite de tempo, e guarda os relatórios gerados para download. O painel também ganhou comandos para conferir e exportar os dados do Lecom e medir a interseção entre essa base e a do painel.",
+    parteDe: "painel-processos",
+    description: "Scripts Python disparados pelo painel que geram as planilhas de relatório da equipe a partir de várias bases internas.",
+    longDescription: "Automações em Python que geram as planilhas de trabalho da equipe e que a coordenação dispara pela interface do painel, sem precisar abrir terminal. Um dos relatórios é montado a partir das extrações de um cadastro nacional, cruzadas com mapas de referência de códigos IBGE por município e nomes padronizados das ofertas. O Planilhão consolida as planilhas do sistema Lecom, da base Access e das fases da plataforma numa única visão dos processos. O Laravel executa cada automação como um processo isolado, com pasta temporária própria, codificação UTF-8 garantida e limite de tempo, e guarda os relatórios gerados para download. O painel também ganhou comandos para conferir e exportar os dados do Lecom e medir a interseção entre essa base e a do painel.",
     technologies: ["Python", "pandas", "openpyxl", "Laravel"],
     features: [
-      "Geração do Relatório CNEAS com códigos IBGE e ofertas padronizadas",
+      "Relatório de cadastro com códigos IBGE e ofertas padronizadas",
       "Planilhão consolidando Lecom, Access e fases da plataforma",
       "Disparo pela interface da coordenação, sem terminal",
       "Execução isolada por processo, com pasta temporária e limite de tempo",
@@ -136,17 +136,17 @@ export const projetos = [
       "Comandos de conferência e exportação da base Lecom"
     ],
     dadosAnonimizados: true,
-    screenshots: ["/projetos/automacoes-cebas-1.png", "/projetos/automacoes-cebas-2.png"],
-    imageSrc: "/projetos/automacoes-cebas-1.png"
+    screenshots: ["/projetos/automacoes-planilhas-1.png", "/projetos/automacoes-planilhas-2.png"],
+    imageSrc: "/projetos/automacoes-planilhas-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
   },
   {
     id: 8,
-    title: "Chat DRSP",
-    slug: "chat-drsp",
+    title: "Chat interno com IA",
+    slug: "chat-ia-interno",
     tipo: "chatbot",
-    description: "Assistente interno com IA para apoio ao SUAS, que responde com base nos documentos da equipe por busca semântica e pode rodar com modelo local.",
-    longDescription: "Sistema web em Laravel para atendimento interno com IA, voltado ao apoio do departamento em temas do SUAS, CEBAS, CNEAS e documentos internos. O chat responde em português, com streaming e histórico recente, a partir de um prompt institucional e, quando há documentos indexados, usa os trechos encontrados como referência principal, mostrando as fontes recuperadas separadamente. A base de conhecimento aceita PDF, DOCX, planilhas, CSV e textos, indexados em Python com embeddings multilíngues e ChromaDB; documentos recorrentes com validade, como certificados, podem ser renovados quando chega uma versão nova. O provedor de IA é trocável em uma linha de configuração: Ollama com modelo local por padrão, para que nenhum dado saia da máquina, ou DeepSeek, OpenAI e Anthropic por API. O sistema inclui ainda uma área administrativa protegida para gerenciar documentos e o módulo Filtro Entidade, que lê relatórios de atividades e identifica a entidade, o CNPJ e as ofertas marcadas, usando um modelo com visão nos documentos escaneados, onde o OCR costuma errar.",
+    description: "Assistente interno com IA que responde com base nos documentos da equipe por busca semântica e pode rodar com modelo local.",
+    longDescription: "Sistema web em Laravel para atendimento interno com IA, voltado ao apoio da equipe em temas de legislação, cadastros e documentos internos. O chat responde em português, com streaming e histórico recente, a partir de um prompt institucional e, quando há documentos indexados, usa os trechos encontrados como referência principal, mostrando as fontes recuperadas separadamente. A base de conhecimento aceita PDF, DOCX, planilhas, CSV e textos, indexados em Python com embeddings multilíngues e ChromaDB; documentos recorrentes com validade, como certificados, podem ser renovados quando chega uma versão nova. O provedor de IA é trocável em uma linha de configuração: Ollama com modelo local por padrão, para que nenhum dado saia da máquina, ou DeepSeek, OpenAI e Anthropic por API. O sistema inclui ainda uma área administrativa protegida para gerenciar documentos e o módulo Filtro de relatórios, que lê relatórios de atividades e identifica a organização, o CNPJ e as ofertas marcadas, usando um modelo com visão nos documentos escaneados, onde o OCR costuma errar.",
     technologies: ["Laravel", "PHP", "Python", "ChromaDB", "Ollama", "SQLite", "Tailwind CSS"],
     features: [
       "Chat em português com respostas em streaming e histórico recente",
@@ -154,7 +154,7 @@ export const projetos = [
       "Provedor de IA trocável: modelo local (Ollama) ou DeepSeek, OpenAI e Anthropic",
       "Upload, renovação, reprocessamento e exclusão de documentos em área protegida",
       "Base de conhecimento com PDF, DOCX, XLS/XLSX, CSV e TXT",
-      "Filtro Entidade: extrai entidade, CNPJ e ofertas de relatórios, com leitura por visão nos escaneados"
+      "Filtro de relatórios: extrai organização, CNPJ e ofertas, com leitura por visão nos escaneados"
     ]
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
   },
