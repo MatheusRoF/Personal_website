@@ -42,6 +42,7 @@ export const projetos = [
     ],
     relacionados: ["bot-oscas", "avisala", "acesso-por-ia", "automacoes-cebas"],
     // Telas capturadas de uma cópia com base fictícia; logotipos e nomes de órgãos borrados
+    dadosAnonimizados: true,
     screenshots: [
       "/projetos/painel-drsp-1.png",
       "/projetos/painel-drsp-2.png",
@@ -68,6 +69,7 @@ export const projetos = [
       "Trava contra duas instâncias com a mesma sessão",
       "Defesas contra bloqueio: atraso aleatório, limite de mensagens por contato e opt-out"
     ],
+    dadosAnonimizados: true,
     screenshots: ["/projetos/bot-oscas-1.png", "/projetos/bot-oscas-2.png"],
     imageSrc: "/projetos/bot-oscas-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
@@ -89,6 +91,7 @@ export const projetos = [
       "Bloqueio automático quando a base de processos está desatualizada",
       "Proteção contra envio duplicado e modo de simulação (dry run)"
     ],
+    dadosAnonimizados: true,
     screenshots: ["/projetos/avisala-1.png", "/projetos/avisala-2.png"],
     imageSrc: "/projetos/avisala-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
@@ -110,6 +113,7 @@ export const projetos = [
       "Gestão de tokens por tela no painel ou por comando Artisan",
       "Pensado para agente local, sem dados saindo da rede interna"
     ],
+    dadosAnonimizados: true,
     screenshots: ["/projetos/acesso-por-ia-1.png"],
     imageSrc: "/projetos/acesso-por-ia-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
@@ -131,6 +135,7 @@ export const projetos = [
       "Relatórios gerados guardados para download",
       "Comandos de conferência e exportação da base Lecom"
     ],
+    dadosAnonimizados: true,
     screenshots: ["/projetos/automacoes-cebas-1.png", "/projetos/automacoes-cebas-2.png"],
     imageSrc: "/projetos/automacoes-cebas-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
