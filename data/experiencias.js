@@ -22,7 +22,7 @@ export const experiencias = [
       'Assistente de IA com busca semântica rodando 100% em infraestrutura própria, sem envio de dados a APIs externas.',
       'Absorção de sistemas que rodavam soltos no servidor (bot, avisos por e-mail e automações) pelo painel, com tela de operação e monitoramento.'
     ],
-    projetos: ['painel-processos', 'chat-ia-interno', 'bot-whatsapp', 'avisala', 'acesso-por-ia', 'automacoes-planilhas'],
+    projetos: ['painel-processos', 'chat-ia-interno', 'bot-whatsapp', 'avisala', 'acesso-por-ia', 'automacoes-planilhas', 'portal-consulta', 'api-consulta'],
     habilidades: {
       tecnologias: ['PHP', 'Laravel', 'Node.js', 'Python', 'MySQL', 'SQLite', 'JavaScript', 'TailwindCSS', 'Ollama', 'ChromaDB'],
       ferramentas: ['Git & GitHub', 'GitHub Actions', 'Vite', 'Microsoft Graph', 'Agendador do Windows'],

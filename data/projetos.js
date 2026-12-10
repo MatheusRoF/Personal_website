@@ -155,8 +155,52 @@ export const projetos = [
       "Upload, renovação, reprocessamento e exclusão de documentos em área protegida",
       "Base de conhecimento com PDF, DOCX, XLS/XLSX, CSV e TXT",
       "Filtro de relatórios: extrai organização, CNPJ e ofertas, com leitura por visão nos escaneados"
-    ]
+    ],
+    dadosAnonimizados: true,
+    screenshots: ["/projetos/chat-ia-interno-1.png", "/projetos/chat-ia-interno-2.png"],
+    imageSrc: "/projetos/chat-ia-interno-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
+  },
+  {
+    id: 13,
+    title: "Portal de consulta pública de processos",
+    slug: "portal-consulta",
+    tipo: "web",
+    description: "Contribuição em um portal público onde qualquer pessoa consulta, por CNPJ ou protocolo, a situação de uma certificação e as etapas de cada processo.",
+    longDescription: "Contribuição em um portal público, já existente, de consulta e emissão de comprovantes de processos administrativos. Construí a página de consulta pública: a busca aceita CNPJ ou número de protocolo, com ou sem pontuação, e mostra os dados da organização, a situação da certificação (válida, vencida ou em trâmite, com o período de vigência) e a lista de todos os processos dela. Cada processo abre um detalhamento com tipo, data do protocolo, fase atual, as análises já concluídas pela equipe técnica e as datas de publicação da decisão e de eventual recurso. Também fiz o novo modelo do comprovante emitido, o layout para celular e a limpeza dos apontamentos de qualidade do SonarQube. O portal é escrito em PHP sobre um framework MVC próprio, com JavaScript no front-end e MySQL.",
+    technologies: ["PHP", "JavaScript", "MySQL", "SonarQube"],
+    features: [
+      "Busca por CNPJ ou protocolo, aceitando os dois com ou sem máscara",
+      "Situação da certificação com período de vigência",
+      "Lista de processos da organização com fase atual destacada",
+      "Detalhe de cada processo com etapas e análises concluídas",
+      "Novo modelo do comprovante emitido",
+      "Layout responsivo e correções apontadas pelo SonarQube"
+    ],
+    relacionados: ["api-consulta"],
+    dadosAnonimizados: true,
+    screenshots: ["/projetos/portal-consulta-1.png", "/projetos/portal-consulta-2.png"],
+    imageSrc: "/projetos/portal-consulta-1.png"
+    // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
+  },
+  {
+    id: 14,
+    title: "API de consulta por CNPJ",
+    slug: "api-consulta",
+    tipo: "api",
+    description: "Contribuição em uma API REST somente leitura, protegida por token, que devolve o andamento de processos a partir de um CNPJ.",
+    longDescription: "API REST em Laravel, desenvolvida em equipe, que permite a outros sistemas consultar por CNPJ o andamento de processos em duas bases internas. É somente leitura e exige um token Bearer em todas as rotas. Minha contribuição foi deixar a API pronta para uso: validação do formato do CNPJ, aceitando os 14 dígitos com ou sem máscara e devolvendo 422 para formatos inválidos; endurecimento do middleware de autenticação, com comparação do token em tempo constante e resposta 401 padronizada; retirada do arquivo .env do controle de versão, com um .env.example documentado; e uma suíte de testes cobrindo as consultas (com as bases simuladas por mocks), a validação do CNPJ, o middleware e as rotas. Também escrevi o README e as notas de versão. A API roda em Docker, com pipeline no GitLab CI.",
+    technologies: ["Laravel", "PHP", "MySQL", "PHPUnit", "Docker", "GitLab CI"],
+    features: [
+      "Consulta somente leitura por CNPJ em duas bases",
+      "Autenticação por token Bearer em todas as rotas",
+      "Validação de CNPJ com ou sem máscara, com erro 422 para formatos inválidos",
+      "Testes de consultas, validação, middleware e rotas, com bases simuladas",
+      "Segredos fora do controle de versão e .env.example documentado",
+      "README e notas de versão"
+    ],
+    relacionados: ["portal-consulta"]
+    // Repositório privado (sistema interno) e sem interface, por isso sem telas
   },
   {
     id: 6,
