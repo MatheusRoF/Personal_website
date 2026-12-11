@@ -41,7 +41,7 @@ export const projetos = [
       "Integração contínua com testes automatizados e verificação de formatação"
     ],
     relacionados: ["bot-whatsapp", "avisala", "acesso-por-ia", "automacoes-planilhas"],
-    // Telas capturadas de uma cópia com base fictícia; logotipos e nomes institucionais borrados
+    // Telas capturadas de uma cópia com base fictícia; logotipos e nomes institucionais substituídos ou borrados
     dadosAnonimizados: true,
     screenshots: [
       "/projetos/painel-processos-1.png",
@@ -80,8 +80,8 @@ export const projetos = [
     slug: "avisala",
     tipo: "email",
     parteDe: "painel-processos",
-    description: "Avisos automáticos por e-mail para cadastros com prazo de validade perto de vencer, em quatro janelas de antecedência.",
-    longDescription: "Serviço que avisa por e-mail os responsáveis por cadastros com prazo de validade perto de vencer, em quatro janelas: 1, 30, 150 e 360 dias antes do vencimento. É um job executado pelo Agendador de Tarefas do Windows, com envio pelo Microsoft Graph. Veio de um projeto antigo que tinha um painel web sem autenticação capaz de disparar os envios; ao ser absorvido pelo painel, o disparo passou a ficar atrás de login e permissão. A tela nova mostra a situação da base, a validade da credencial do Microsoft Graph, quantos destinatários cada janela alcançaria hoje, o histórico de envios e permite editar os textos dos e-mails. O sistema também ganhou proteções que faltavam: os envios são bloqueados quando a base de processos fica sem atualização por muito tempo (antes, uma base congelada fazia quem já tinha renovado receber cobrança sem que ninguém percebesse), há proteção contra envio duplicado e a recuperação de dias perdidos respeita um limite por janela, para não mandar \"falta 1 dia\" a quem já venceu.",
+    description: "Avisos automáticos por e-mail para cadastros com prazo de validade perto de vencer e para processos que entram em diligência.",
+    longDescription: "Serviço que avisa por e-mail os responsáveis por cadastros com prazo de validade perto de vencer, em quatro janelas: 1, 30, 150 e 360 dias antes do vencimento. É um job executado pelo Agendador de Tarefas do Windows, com envio pelo Microsoft Graph. Veio de um projeto antigo que tinha um painel web sem autenticação capaz de disparar os envios; ao ser absorvido pelo painel, o disparo passou a ficar atrás de login e permissão. A tela nova mostra a situação da base, a validade da credencial do Microsoft Graph, quantos destinatários cada janela alcançaria hoje, o histórico de envios e permite editar os textos dos e-mails. Depois ganhou um segundo tipo de aviso, o de diligência: uma tarefa diária consulta pela API do sistema de processos quem entrou nessa etapa nos últimos dias e avisa o responsável uma única vez por diligência, com link de acompanhamento, texto próprio, teto de envios por execução e prévia antes do envio real. O sistema também ganhou proteções que faltavam: os envios são bloqueados quando a base de processos fica sem atualização por muito tempo (antes, uma base congelada fazia quem já tinha renovado receber cobrança sem que ninguém percebesse), há proteção contra envio duplicado e a recuperação de dias perdidos respeita um limite por janela, para não mandar \"falta 1 dia\" a quem já venceu.",
     technologies: ["PHP", "Laravel", "Microsoft Graph", "MySQL", "Agendador do Windows"],
     features: [
       "Avisos de vencimento em quatro janelas: 1, 30, 150 e 360 dias",
@@ -89,10 +89,12 @@ export const projetos = [
       "Prévia de quantos destinatários cada janela alcança hoje",
       "Histórico de envios e edição dos textos dos e-mails",
       "Bloqueio automático quando a base de processos está desatualizada",
-      "Proteção contra envio duplicado e modo de simulação (dry run)"
+      "Proteção contra envio duplicado e modo de simulação (dry run)",
+      "Aviso de diligência: tarefa diária pela API do sistema de processos, um aviso por diligência",
+      "Parâmetros na tela: envio automático, dias consultados, destinatários e teto por execução"
     ],
     dadosAnonimizados: true,
-    screenshots: ["/projetos/avisala-1.png", "/projetos/avisala-2.png"],
+    screenshots: ["/projetos/avisala-1.png", "/projetos/avisala-2.png", "/projetos/avisala-3.png", "/projetos/avisala-4.png"],
     imageSrc: "/projetos/avisala-1.png"
     // Repositório privado (sistema interno), por isso sem githubUrl/demoUrl
   },

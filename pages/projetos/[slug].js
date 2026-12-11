@@ -63,6 +63,7 @@ function Lightbox({ screenshots, index, title, onClose, onChange }) {
             alt={`${title}, tela ${index + 1} de ${total}`}
             fill
             sizes="90vw"
+            quality={90}
             style={{ objectFit: 'contain' }}
           />
         </div>
@@ -144,7 +145,7 @@ export default function Projeto({ projeto, relacionados, parteDe, icons }) {
               <h2 id="aviso-dados" className={styles.dataNoticeTitle}>Dados anonimizados</h2>
               <p>
                 As telas foram capturadas de uma cópia do sistema com uma base de dados fictícia: nomes,
-                CNPJs, usuários e números de contato são inventados, e logotipos e nomes institucionais foram borrados.
+                CNPJs, usuários e números de contato são inventados, e logotipos e nomes institucionais foram substituídos ou borrados.
                 Nenhum dado pessoal real é exibido, em conformidade com a Lei Geral de Proteção de Dados
                 (LGPD, Lei nº 13.709/2018).
               </p>
